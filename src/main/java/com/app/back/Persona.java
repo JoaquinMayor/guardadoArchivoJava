@@ -1,6 +1,7 @@
 package com.app.back;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 
 public class Persona implements Serializable {
 
@@ -8,10 +9,15 @@ public class Persona implements Serializable {
 
     private String nombre;
     private int edad;
+    private LocalDate fechaNacimiento;
+    private String documento = null;
 
     public Persona(String nombre, int edad) {
         this.nombre = nombre;
         this.edad = edad;
+        if(fechaNacimiento.isBefore(LocalDate.now())){
+            System.out.println("Fecha vencida");
+        }
     }
 
     public String getNombre() {
